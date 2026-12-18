@@ -32,14 +32,14 @@ git clone https://github.com/tuusuario/mybucket.git
 cd mybucket
 ```
 
-2. Instala las dependencias:
+2. Instala las dependencias (el proyecto usa [pnpm](https://pnpm.io/); si no lo tienes, actívalo con `corepack enable`):
 ```bash
-npm install
+pnpm install
 ```
 
 3. Inicia el servidor de desarrollo:
 ```bash
-npm run dev
+pnpm dev
 ```
 
 4. Abre tu navegador en `http://localhost:5173`
@@ -47,7 +47,7 @@ npm run dev
 ## 🏗️ Construcción para Producción
 
 ```bash
-npm run build
+pnpm build
 ```
 
 Los archivos optimizados se generarán en la carpeta `dist/`.
@@ -127,21 +127,20 @@ mybucket/
 
 ### Netlify
 
-1. Ejecuta `npm run build`
+1. Ejecuta `pnpm build`
 2. Arrastra la carpeta `dist` a Netlify Drop
 3. O conecta tu repositorio de GitHub
 
 ### GitHub Pages
 
-1. Instala `gh-pages`: `npm install --save-dev gh-pages`
+1. Instala `gh-pages`: `pnpm add -D gh-pages`
 2. Agrega al `package.json`:
 ```json
 "scripts": {
-  "predeploy": "npm run build",
-  "deploy": "gh-pages -d dist"
+  "deploy": "pnpm build && gh-pages -d dist"
 }
 ```
-3. Ejecuta `npm run deploy`
+3. Ejecuta `pnpm run deploy` (con `run`: `pnpm deploy` a secas es un comando interno de pnpm)
 
 ## 🎯 Próximas Mejoras
 

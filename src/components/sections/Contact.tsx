@@ -71,7 +71,7 @@ export function Contact() {
     <section id="contact" ref={sectionRef} className="relative z-10 bg-paper">
       <div
         ref={contentRef}
-        className="mx-auto max-w-content px-5 py-24 md:px-8 md:py-32"
+        className="mx-auto max-w-content px-5 py-24 md:px-8 lg:px-12 xl:px-16 md:py-32"
       >
         <header className="mb-12 md:mb-16">
           <GhostCopy
@@ -85,7 +85,7 @@ export function Contact() {
             </p>
           </GhostCopy>
           <GhostCopy progress={progress} start={0.4} end={0.9}>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl">
+            <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl 2xl:text-7xl">
               Hablemos de lo siguiente.
             </h2>
           </GhostCopy>

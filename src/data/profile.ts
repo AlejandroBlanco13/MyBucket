@@ -37,7 +37,7 @@ export const profile = {
     },
     {
       label: 'Instagram',
-      href: 'https://www.instagram.com/alejandroblanco1313/',
+      href: 'https://www.instagram.com/alejandroblancob13/',
     },
   ],
   yearsActive: '2023 — 2026',

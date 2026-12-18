@@ -34,7 +34,7 @@ export function ProjectsGallery() {
     >
       <div className={reduced ? 'relative py-24' : stickyStageClass}>
         <div className="relative z-10 w-full">
-          <div className="mx-auto max-w-content px-5 pt-8 md:px-8 md:pt-10">
+          <div className="mx-auto max-w-content px-5 pt-8 md:px-8 lg:px-12 xl:px-16 md:pt-10">
             <header className="mb-8 md:mb-10">
               <GhostCopy
                 progress={ownProgress}
@@ -47,7 +47,7 @@ export function ProjectsGallery() {
                 </p>
               </GhostCopy>
               <GhostCopy progress={ownProgress} start={0.6} end={0.9}>
-                <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl">
+                <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl 2xl:text-7xl">
                   Proyectos que construyen.
                 </h2>
               </GhostCopy>

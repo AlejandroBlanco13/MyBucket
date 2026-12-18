@@ -39,4 +39,34 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Deploy (Vercel)', level: 'Fuerte' },
     ],
   },
+  {
+    category: 'Posicionamiento',
+    skills: [
+      { name: 'SEO', level: 'Core' },
+      { name: 'GEO · IA generativa', level: 'Fuerte' },
+      { name: 'AEO · respuestas IA', level: 'Fuerte' },
+      { name: 'SEM / Google Ads', level: 'Fuerte' },
+      { name: 'Search Console', level: 'Core' },
+    ],
+  },
+  {
+    category: 'Marketing',
+    skills: [
+      { name: 'Estrategia de contenido', level: 'Fuerte' },
+      { name: 'Copywriting', level: 'Fuerte' },
+      { name: 'Meta Ads', level: 'Fuerte' },
+      { name: 'Email marketing', level: 'Fuerte' },
+      { name: 'Redes sociales', level: 'Fuerte' },
+    ],
+  },
+  {
+    category: 'Datos & Analítica',
+    skills: [
+      { name: 'Google Analytics 4', level: 'Core' },
+      { name: 'Tag Manager', level: 'Fuerte' },
+      { name: 'Looker Studio', level: 'Fuerte' },
+      { name: 'Clarity / Hotjar', level: 'Fuerte' },
+      { name: 'Power BI', level: 'Práctica' },
+    ],
+  },
 ]

@@ -110,7 +110,7 @@ export function SectionBreak({
           aria-hidden
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-content px-5 md:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-content px-5 md:px-8 lg:px-12 xl:px-16">
           <div className="relative flex min-h-[42vh] flex-col items-center justify-center gap-10 md:gap-14">
             <motion.div
               style={{

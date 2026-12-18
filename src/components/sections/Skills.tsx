@@ -30,7 +30,7 @@ export function Skills() {
     >
       <div
         ref={contentRef}
-        className="mx-auto w-full max-w-content px-5 md:px-8"
+        className="mx-auto w-full max-w-content px-5 md:px-8 lg:px-12 xl:px-16"
       >
         <header className="mb-12 md:mb-16">
           <GhostCopy
@@ -44,7 +44,7 @@ export function Skills() {
             </p>
           </GhostCopy>
           <GhostCopy progress={progress} start={0.4} end={0.9}>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl">
+            <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl 2xl:text-7xl">
               Herramientas con intención.
             </h2>
           </GhostCopy>
@@ -55,23 +55,24 @@ export function Skills() {
             className="mt-5"
           >
             <p className="max-w-xl text-base leading-relaxed text-mute md:text-lg">
-              Un stack disciplinado en blanco, gris y negro — lo justo para
-              construir productos sólidos.
+              Un núcleo de creación completa: del código al posicionamiento y
+              los datos — todo lo necesario para construir, lanzar y hacer
+              crecer productos.
             </p>
           </GhostCopy>
         </header>
 
         <GhostMedia progress={progress} start={0.5} end={0.95}>
-          <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-y-14">
             {skillGroups.map((group, gi) => (
-              <Reveal key={group.category} delay={reduced ? 0 : gi * 0.08}>
+              <Reveal key={group.category} delay={reduced ? 0 : (gi % 3) * 0.08}>
                 <motion.div
                   initial={reduced ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-8% 0px' }}
                   transition={{
                     duration: 0.65,
-                    delay: reduced ? 0 : gi * 0.1,
+                    delay: reduced ? 0 : (gi % 3) * 0.1,
                     ease: motionEase,
                   }}
                   className="origin-top"

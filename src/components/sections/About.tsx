@@ -21,8 +21,8 @@ export function About() {
       ref={sectionRef}
       className="relative z-10 isolate border-b border-line bg-paper pb-28 pt-24 dark:border-line-dark md:pb-36 md:pt-28"
     >
-      <div className="mx-auto grid w-full max-w-content items-center gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-        <div ref={textRef} className="lg:col-span-6">
+      <div className="mx-auto grid w-full max-w-content items-center gap-12 px-5 md:px-8 lg:px-12 xl:px-16 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+        <div ref={textRef} className="lg:col-span-5">
           <Reveal>
             <header className="mb-10 md:mb-12">
               <GhostCopy
@@ -37,7 +37,7 @@ export function About() {
               </GhostCopy>
 
               <GhostCopy progress={textProgress} start={0.4} end={0.9}>
-                <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl">
+                <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl 2xl:text-7xl">
                   Código con carácter.
                 </h2>
               </GhostCopy>
@@ -56,7 +56,7 @@ export function About() {
             </header>
           </Reveal>
 
-          <div className="max-w-lg space-y-5">
+          <div className="max-w-lg space-y-5 2xl:max-w-xl">
             {profile.manifesto.map((paragraph, i) => (
               <Reveal key={paragraph} delay={0.08 * (i + 1)}>
                 <GhostCopy
@@ -73,7 +73,7 @@ export function About() {
           </div>
         </div>
 
-        <div ref={mediaRef} className="lg:col-span-6">
+        <div ref={mediaRef} className="lg:col-span-7">
           <Reveal delay={0.1} className="h-full">
             <GhostCopy
               progress={mediaProgress}
@@ -89,7 +89,7 @@ export function About() {
               progress={mediaProgress}
               start={0.45}
               end={0.95}
-              className="h-[440px] md:h-[480px] lg:h-[520px]"
+              className="h-[440px] md:h-[480px] lg:h-[520px] xl:h-[600px]"
             >
               <FilmRoll />
             </GhostMedia>

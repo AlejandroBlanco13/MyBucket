@@ -146,20 +146,20 @@ export function Hero() {
               ? undefined
               : { opacity: heroContentOpacity, scale: heroContentScale }
           }
-          className="relative z-10 mx-auto flex w-full max-w-content flex-1 origin-center flex-col justify-between px-5 pb-16 pt-28 will-change-[opacity,transform] md:px-8 md:pb-20 md:pt-32"
+          className="relative z-10 mx-auto flex w-full max-w-content flex-1 origin-center flex-col justify-between px-5 pb-16 pt-28 will-change-[opacity,transform] md:px-8 lg:px-12 xl:px-16 md:pb-20 md:pt-32"
         >
           <div className="pt-4">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-mute">
               {profile.role} · {profile.location}
             </p>
-            <h1 className="font-display text-[clamp(3.5rem,14vw,9.5rem)] font-semibold leading-[0.86] tracking-[-0.04em] text-ink">
+            <h1 className="font-display text-[clamp(3.5rem,13vw,12rem)] font-semibold leading-[0.86] tracking-[-0.04em] text-ink">
               {profile.brand}
             </h1>
           </div>
 
           <div>
             <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-md">
+              <div className="max-w-md 2xl:max-w-lg">
                 <p className="text-lg leading-relaxed text-mute md:text-xl">
                   {profile.tagline}
                 </p>

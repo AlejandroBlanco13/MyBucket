@@ -13,7 +13,7 @@ export function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto flex max-w-content flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center md:px-8"
+        className="mx-auto flex max-w-content flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center md:px-8 lg:px-12 xl:px-16"
       >
         <div>
           <p className="font-display text-xl font-semibold text-ink">

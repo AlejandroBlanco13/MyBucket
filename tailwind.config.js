@@ -18,9 +18,12 @@ export default {
         mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
         mark: ['"Great Vibes"', 'cursive'],
         mincho: ['"Shippori Mincho"', 'serif'],
+        sfx: ['Bangers', 'Impact', 'sans-serif'],
+        letter: ['"Comic Neue"', 'system-ui', 'sans-serif'],
+        gothic: ['"Dela Gothic One"', 'Impact', 'sans-serif'],
       },
       maxWidth: {
-        content: '72rem',
+        content: '110rem',
       },
       keyframes: {
         'fade-up': {

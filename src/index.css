@@ -88,93 +88,179 @@
   }
 }
 
-@keyframes crest-spin {
-  to {
-    transform: rotate(360deg);
+/* ——— Tomo manga (/anime) ———
+   La página llena la pantalla; su forma cambia con ella. Todo lo de dentro se
+   mide en --u: la centésima parte del ancho que tendría una página B5 que
+   cupiera en ella. Así letras y trazos guardan su tamaño y son las viñetas las
+   que se estiran para ocupar el espacio. */
+
+.manga-reader {
+  --page-h: calc(100svh - 6.5rem);
+  --ink: #111;
+  background-color: #1d1c1a;
+}
+
+.manga-page {
+  position: relative;
+  width: calc(100vw - 1rem);
+  /* En el móvil no más alargada que esto: las viñetas se volverían tiras. */
+  height: min(var(--page-h), calc((100vw - 1rem) * 1.65));
+  container-type: size;
+  --u: min(1cqw, calc(1cqh / 1.414));
+  overflow: hidden;
+  background-color: #fbfaf6;
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+}
+
+@media (min-width: 1024px) {
+  .manga-page {
+    /* Margen justo para las flechas; en pantallas muy anchas, sin pasar de apaisada. */
+    width: min(calc((100vw - 8rem) / 2), calc(var(--page-h) * 1.3));
+    height: var(--page-h);
+    box-shadow: none;
+  }
+
+  .manga-spread {
+    box-shadow: 0 16px 50px rgb(0 0 0 / 0.55);
+  }
+
+  /* Pliegue del lomo: sombra hacia el centro del tomo abierto. */
+  .manga-page[data-side='right']::after,
+  .manga-page[data-side='left']::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: calc(7 * var(--u));
+    pointer-events: none;
+    z-index: 40;
+  }
+
+  .manga-page[data-side='right']::after {
+    left: 0;
+    background: linear-gradient(to right, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.04) 45%, transparent);
+  }
+
+  .manga-page[data-side='left']::after {
+    right: 0;
+    background: linear-gradient(to left, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.04) 45%, transparent);
   }
 }
 
-@keyframes ki-ring {
-  0% {
-    transform: scale(0.55);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2.8);
-    opacity: 0;
-  }
+.panel {
+  position: relative;
+  overflow: hidden;
+  background-color: #fff;
+  border: max(2px, calc(0.55 * var(--u))) solid var(--ink);
 }
 
-@keyframes wave-drift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-56px);
-  }
+/* Tramas (screentone). */
+.tone {
+  background-image: radial-gradient(circle, var(--ink) calc(0.26 * var(--u)), transparent calc(calc(0.26 * var(--u)) + 0.6px));
+  background-size: calc(1.2 * var(--u)) calc(1.2 * var(--u));
 }
 
-@keyframes seal-stamp {
-  0% {
-    transform: scale(1.45) rotate(-12deg);
-    opacity: 0;
-  }
-  55% {
-    transform: scale(0.94) rotate(-8deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(-8deg);
-    opacity: 1;
-  }
+.tone-light {
+  background-image: radial-gradient(circle, var(--ink) calc(0.16 * var(--u)), transparent calc(calc(0.16 * var(--u)) + 0.6px));
+  background-size: calc(1.2 * var(--u)) calc(1.2 * var(--u));
 }
 
-.crest-spin,
-.crest-spin-rev,
-.ki-ring {
-  transform-box: fill-box;
-  transform-origin: center;
+.tone-fade-down {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
 }
 
-.crest-spin {
-  animation: crest-spin 72s linear infinite;
+.tone-fade-up {
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to top, #000 0%, transparent 85%);
 }
 
-.crest-spin-rev {
-  animation: crest-spin 46s linear infinite reverse;
-}
-
-.ki-ring {
-  animation: ki-ring 3.8s ease-out infinite;
-}
-
-.wave-drift {
-  animation: wave-drift 9s linear infinite;
-}
-
-.seal-stamp {
-  animation: seal-stamp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.passage-grain {
-  pointer-events: none;
+/* Imagen entintada: blanco y negro duro con trama encima. Al pasar el
+   ratón (o al tocar) vuelve el color: del manga al anime. */
+.manga-art {
   position: absolute;
   inset: 0;
-  opacity: 0.22;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: overlay;
 }
 
-.tale-scroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+.manga-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.45) brightness(1.05);
+  transition: filter 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.tale-scroll::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+.manga-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgb(0 0 0 / 0.32) calc(0.18 * var(--u)), transparent calc(calc(0.18 * var(--u)) + 0.6px));
+  background-size: calc(0.9 * var(--u)) calc(0.9 * var(--u));
+  mix-blend-mode: multiply;
+  transition: opacity 0.7s;
+}
+
+.manga-art[data-color='true'] img,
+.manga-art[data-colorable]:hover img,
+.panel:hover .manga-art[data-colorable] img {
+  filter: none;
+}
+
+.manga-art[data-color='true']::after,
+.manga-art[data-colorable]:hover::after,
+.panel:hover .manga-art[data-colorable]::after {
+  opacity: 0;
+}
+
+/* Trama suelta, para superponer (p. ej. la viñeta que pasa a color). */
+.manga-dots {
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgb(0 0 0 / 0.32) calc(0.18 * var(--u)), transparent calc(calc(0.18 * var(--u)) + 0.6px));
+  background-size: calc(0.9 * var(--u)) calc(0.9 * var(--u));
+  mix-blend-mode: multiply;
+}
+
+/* Onomatopeyas: relleno blanco con contorno de tinta. */
+.sfx {
+  color: #fff;
+  -webkit-text-stroke: max(2px, calc(0.7 * var(--u))) var(--ink);
+  paint-order: stroke fill;
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+}
+
+.sfx-ink {
+  color: var(--ink);
+  -webkit-text-stroke: max(1.5px, calc(0.45 * var(--u))) #fff;
+  paint-order: stroke fill;
+  line-height: 0.85;
+}
+
+/* Cartucho de narración y bocadillos. */
+.narration {
+  background-color: #fff;
+  border: max(1.5px, calc(0.35 * var(--u))) solid var(--ink);
+  padding: calc(1.1 * var(--u)) calc(1.6 * var(--u));
+  font-family: 'Comic Neue', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: max(9px, calc(2.6 * var(--u)));
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.balloon {
+  position: relative;
+  background-color: #fff;
+  border: max(1.5px, calc(0.4 * var(--u))) solid var(--ink);
+  border-radius: 50%;
+  padding: calc(3.2 * var(--u)) calc(5.6 * var(--u));
+  text-align: center;
+  font-family: 'Comic Neue', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: max(9px, calc(2.6 * var(--u)));
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
 html.lenis,
@@ -200,4 +286,16 @@ html.lenis body {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* Cursor cohete: oculta el cursor nativo mientras RocketCursor está activo */
+html.rocket-cursor,
+html.rocket-cursor * {
+  cursor: none !important;
+}
+
+html.rocket-cursor input,
+html.rocket-cursor textarea,
+html.rocket-cursor [contenteditable='true'] {
+  cursor: text !important;
 }
